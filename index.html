@@ -231,6 +231,74 @@ footer{text-align:center}
 .answer .docs,.qresult .docs{max-width:680px;margin:18px auto;background:#fff}
 .free-card .docs{margin-top:2px}
 </style>
+<meta name="author" content="Marcus Passerine">
+<style id="mp-name-style">.mp-name{font-weight:850!important;letter-spacing:.015em;background-image:linear-gradient(transparent 82%,rgba(212,175,55,.55) 82%);padding:0 .06em;border-radius:.12em}h1 .mp-name,h2 .mp-name{font-size:1.06em}</style>
+
+<!-- Marcus Passerine · Modernização 2026 -->
+<style id="mp-modern-2026">
+:root{--mp-gold:#ffd34d;--mp-amber:#ff9f1a;--mp-cyan:#22d3ee;--mp-violet:#8b5cf6;--mp-green:#22c55e;--mp-ink:#0b1226}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:#ffd34d;color:#111827}
+h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
+h1{filter:drop-shadow(0 6px 24px rgba(255,159,26,.22))}
+h2{position:relative}
+a{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease,background-color .22s ease}
+a:hover{filter:brightness(1.08)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mp-cyan);outline-offset:3px;border-radius:10px}
+button{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+img{max-width:100%;height:auto}
+.mp-name,strong.mp-name{
+ background:linear-gradient(92deg,#fff7cc 0%,#ffd34d 28%,#ff9f1a 55%,#fff1a8 82%,#ffd34d 100%);
+ background-size:220% auto;-webkit-background-clip:text;background-clip:text;
+ -webkit-text-fill-color:transparent;color:#ffd34d!important;
+ font-weight:900!important;letter-spacing:.035em;
+ text-shadow:none;filter:drop-shadow(0 2px 10px rgba(255,180,0,.35));
+ animation:mpShine 5s linear infinite;white-space:nowrap}
+@keyframes mpShine{to{background-position:220% center}}
+/* Cards / blocos ganham profundidade sem mudar conteúdo */
+section,article,.card,[class*="card"],[class*="Card"]{scroll-margin-top:90px}
+.card,[class*="card"]{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.card:hover,[class*="card"]:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(2,6,23,.28),0 0 0 1px rgba(255,211,77,.25)}
+/* CTAs de conversão */
+a[href*="wa.me"],a[href*="api.whatsapp"],a[href*="whatsapp"]{
+ box-shadow:0 12px 32px rgba(34,197,94,.38),inset 0 1px 0 rgba(255,255,255,.35)!important;
+ font-weight:800!important}
+a[href*="wa.me"]:hover,a[href*="api.whatsapp"]:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 42px rgba(34,197,94,.5)!important}
+/* Barra de progresso + brilho ambiente */
+#mp-progress{position:fixed;inset:0 auto auto 0;height:4px;width:0;z-index:2147483000;
+ background:linear-gradient(90deg,var(--mp-cyan),var(--mp-gold),var(--mp-amber),#f472b6);
+ box-shadow:0 0 18px rgba(255,180,0,.75)}
+#mp-glow{position:fixed;inset:-20% -10% auto;height:55vh;pointer-events:none;z-index:0;opacity:.5;
+ background:radial-gradient(42% 55% at 18% 18%,rgba(34,211,238,.20),transparent 70%),
+ radial-gradient(40% 55% at 84% 12%,rgba(255,180,0,.22),transparent 70%),
+ radial-gradient(35% 50% at 55% 0%,rgba(139,92,246,.16),transparent 70%)}
+.mp-reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.mp-reveal.mp-in{opacity:1;transform:none}
+/* Faixa de conversão fixa (só aparece após rolar; usa o WhatsApp já existente na página) */
+#mp-sticky{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:2147482000;
+ display:flex;gap:10px;align-items:center;max-width:min(94vw,720px);
+ padding:10px 12px;border-radius:999px;color:#fff;
+ background:linear-gradient(120deg,rgba(11,18,38,.94),rgba(30,27,75,.94));
+ border:1px solid rgba(255,211,77,.45);backdrop-filter:blur(14px);
+ box-shadow:0 20px 55px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1);
+ font:600 14px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center}
+#mp-sticky.mp-show{transform:translate(-50%,0)}
+#mp-sticky .mp-sticky-name{font-weight:900;color:var(--mp-gold);white-space:nowrap}
+#mp-sticky a{background:linear-gradient(120deg,#16a34a,#22c55e);color:#fff!important;text-decoration:none;
+ padding:10px 18px;border-radius:999px;white-space:nowrap}
+#mp-sticky button{background:transparent;border:0;color:#cbd5e1;font-size:18px;cursor:pointer;padding:4px 6px}
+@media(max-width:640px){
+ #mp-sticky{bottom:10px;padding:8px 10px;font-size:12.5px;gap:7px}
+ #mp-sticky .mp-sticky-txt{display:none}
+ h1{line-height:1.08}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .mp-reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 <header>
@@ -969,6 +1037,44 @@ function qResult(){
   document.getElementById("qagain").addEventListener("click",function(){qState={idx:0,picks:[]};qRender();});
 }
 qRender();
+</script>
+<script id="mp-name-script">(function(){function wrap(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(!n.nodeValue||n.nodeValue.indexOf('Marcus Passerine')<0)return NodeFilter.FILTER_REJECT;var p=n.parentElement;if(!p||/SCRIPT|STYLE|TEXTAREA|INPUT|TITLE/.test(p.tagName)||p.classList.contains('mp-name'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}});var nodes=[];while(w.nextNode())nodes.push(w.currentNode);nodes.forEach(function(n){var parts=n.nodeValue.split('Marcus Passerine');if(parts.length<2)return;var f=document.createDocumentFragment();parts.forEach(function(t,i){if(t)f.appendChild(document.createTextNode(t));if(i<parts.length-1){var s=document.createElement('span');s.className='mp-name';s.textContent='Marcus Passerine';f.appendChild(s)}});n.parentNode.replaceChild(f,n)})}function run(){wrap(document.body)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();setTimeout(run,600);setTimeout(run,1800)})();</script>
+
+<script id="mp-modern-2026-js">
+(function(){
+ try{
+  var bar=document.createElement('div');bar.id='mp-progress';document.body.appendChild(bar);
+  var glow=document.createElement('div');glow.id='mp-glow';document.body.prepend(glow);
+  function prog(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+  // Reveal suave das seções (sem esconder conteúdo se JS/observer falhar)
+  var els=[].slice.call(document.querySelectorAll('section,article')).slice(0,120);
+  if('IntersectionObserver' in window){
+    els.forEach(function(e){e.classList.add('mp-reveal')});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add('mp-in');io.unobserve(en.target)}})},{threshold:.06});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){els.forEach(function(e){e.classList.add('mp-in')})},3500);
+  }
+  // Faixa de conversão usando o primeiro link de WhatsApp já existente (não inventa contato)
+  var wa=document.querySelector('a[href*="wa.me"],a[href*="api.whatsapp"]');
+  if(wa && !document.getElementById('mp-sticky')){
+    var s=document.createElement('div');s.id='mp-sticky';
+    s.innerHTML='<span class="mp-sticky-name">Marcus Passerine</span>'+
+      '<span class="mp-sticky-txt">Fale agora e tire sua dúvida em minutos</span>'+
+      '<a target="_blank" rel="noopener">Chamar no WhatsApp</a>'+
+      '<button type="button" aria-label="Fechar">×</button>';
+    s.querySelector('a').href=wa.href;
+    s.querySelector('button').onclick=function(){s.remove()};
+    document.body.appendChild(s);
+    var shown=false;
+    addEventListener('scroll',function(){
+      if(!shown && scrollY>520){shown=true;s.classList.add('mp-show')}
+    },{passive:true});
+  }
+ }catch(e){}
+})();
 </script>
 </body>
 </html>
